@@ -145,11 +145,6 @@ body {
 }
 
 .intro-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 1rem;
   margin-bottom: 1.15rem;
 }
 
@@ -163,16 +158,6 @@ body {
 .intro-box p {
   color: var(--text-muted);
   font-size: 0.95rem;
-}
-
-.record-tag {
-  background-color: #ebe4d8;
-  color: var(--primary-mid);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-light);
 }
 
 /* Table Container Card */
