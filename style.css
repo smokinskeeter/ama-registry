@@ -1,0 +1,120 @@
+:root {
+  --primary-dark: #2c211b;     /* Deep saddle brown */
+  --primary-mid: #3e2e25;      /* Warm walnut */
+  --accent-leather: #9c5a34;   /* Tooled leather */
+  --accent-gold: #c89d54;      /* Brass / buckle gold */
+  --bg-parchment: #f5f2eb;     /* Warm cream background */
+  --surface-white: #ffffff;
+  --text-main: #262220;
+  --text-muted: #665e59;
+  --border-light: #ded7cc;
+  --sidebar-width: 270px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-parchment);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Layout Wrapper */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Fixed Left Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
+  color: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 4px solid var(--accent-gold);
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.sidebar-brand h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sidebar-brand .subtitle {
+  color: #d6c9bc;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+/* Sidebar Navigation Links */
+.sidebar-nav {
+  padding: 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.nav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #b5a698;
+  padding: 0 0.85rem 0.5rem;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  color: #f3ede6;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(2

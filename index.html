@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Mule Association | Official Registry</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-badge">Official Archive</span>
+                <h1>American Mule Association</h1>
+                <p class="subtitle">Breed &amp; Pedigree Registry</p>
+            </div>
+            <nav class="sidebar-nav" aria-label="Registry Sections">
+                <span class="nav-label">Registries</span>
+                <a href="#mule-registry">Mule Registry</a>
+                <a href="#donkey-registry">Donkey Registry</a>
+                <a href="#member-registry">Member Registry</a>
+                <a href="#leva-registry">Leva</a>
+                <a href="#ssa-registry">SSA</a>
+            </nav>
+            <div class="sidebar-footer">&copy; 2026 American Mule Association</div>
+        </aside>
+
+        <div class="content-area">
+            <main class="main-container">
+                <section id="mule-registry" class="registry-section">
+                    <div class="intro-box">
+                        <h2>Mule Registry</h2>
+                        <p>Search registered mules by name, registration number, or owner below.</p>
+                    </div>
+                    <div class="table-container">
+                        <table id="tbl-mules" class="display" style="width:100%"></table>
+                    </div>
+                </section>
+
+                <section id="donkey-registry" class="registry-section">
+                    <div class="intro-box">
+                        <h2>Donkey Registry</h2>
+                        <p>Search registered jacks and jennets by name, registration number, or owner below.</p>
+                    </div>
+                    <div class="table-container">
+                        <table id="tbl-donkeys" class="display" style="width:100%"></table>
+                    </div>
+                </section>
+
+                <section id="member-registry" class="registry-section">
+                    <div class="intro-box">
+                        <h2>Member Registry</h2>
+                        <p>Search active American Mule Association members below.</p>
+                    </div>
+                    <div class="table-container">
+                        <table id="tbl-members" class="display" style="width:100%"></table>
+                    </div>
+                </section>
+
+                <section id="leva-registry" class="registry-section">
+                    <div class="intro-box">
+                        <h2>Leva</h2>
+                        <p>Search Leva records below.</p>
+                    </div>
+                    <div class="table-container">
+                        <table id="tbl-leva" class="display" style="width:100%"></table>
+                    </div>
+                </section>
+
+                <section id="ssa-registry" class="registry-section">
+                    <div class="intro-box">
+                        <h2>SSA</h2>
+                        <p>Search SSA records below.</p>
+                    </div>
+                    <div class="table-container">
+                        <table id="tbl-ssa" class="display" style="width:100%"></table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script>
+        const tables = [
+            {id: '#tbl-mules', url: 'data/mules.json'},
+            {id: '#tbl-donkeys', url: 'data/donkeys.json'},
+            {id: '#tbl-members', url: 'data/members.json'},
+            {id: '#tbl-leva', url: 'data/leva.json'},
+            {id: '#tbl-ssa', url: 'data/ssa.json'}
+        ];
+
+        tables.forEach(t => {
+            fetch(t.url)
+                .then(res => res.json())
+                .then(json => {
+                    $(t.id).DataTable({
+                        data: json.data,
+                        columns: json.columns.map(title => ({title})),
+                        pageLength: 25,
+                        responsive: true
+                    });
+                });
+        });
+    </script>
+</body>
+
+</html>
